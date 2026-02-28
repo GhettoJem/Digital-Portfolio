@@ -1,0 +1,328 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+}
+
+nav {
+    position: fixed;
+    width: 100%;
+    padding: 20px 50px;
+    background: rgba(15, 23, 42, 0.9);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+nav h2 {
+    color: #38bdf8;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #38bdf8;
+}
+
+section {
+    min-height: 100vh;
+    padding: 120px 50px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* About section should start right after hero */
+#about {
+    min-height: auto;
+    padding: 40px 50px 80px;
+    display: block;
+    margin-bottom: 40px;
+}
+
+.hero {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: #38bdf8;
+}
+
+.hero p {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+/* Transparent hero background image (only on first screen) */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        url("pngtree-abstract-technology-background-line-high-tech-electricity-image_430309.jpg") center / cover no-repeat;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.contact {
+    max-width: none;
+    margin: 0;
+    align-items: flex-start;
+}
+
+.contact-info {
+    background: #1e293b;
+    padding: 20px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    border-left: 4px solid #38bdf8;
+    max-width: 420px;
+}
+
+.contact-info p {
+    margin-bottom: 8px;
+}
+
+.contact-info p:last-child {
+    margin-bottom: 0;
+}
+
+.contact-note {
+    margin-top: 16px;
+    max-width: 520px;
+    opacity: 0.9;
+}
+
+.about {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background: #111827;
+    padding: 24px 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.about-container:hover {
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+
+.about-text h2 {
+    margin-bottom: 8px;
+}
+
+.profile-img {
+    width: 260px;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.about-text p {
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.skills-container {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    background: #111827;
+    padding: 24px 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.skills-container:hover {
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+
+.skills-column {
+    flex: 1;
+    min-width: 260px;
+}
+
+.skills-column h3 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+    color: #e5e7eb;
+}
+
+.skills-column h4 {
+    font-size: 1.05rem;
+    margin-top: 16px;
+    margin-bottom: 4px;
+    color: #38bdf8;
+}
+
+#skills ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 4px;
+}
+
+#skills li {
+    margin-bottom: 4px;
+    opacity: 0.9;
+}
+
+#skills li::before {
+    content: "•";
+    color: #38bdf8;
+    display: inline-block;
+    width: 1em;
+    margin-left: 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+.certifications {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.cert-card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.cert-card:hover {
+    transform: scale(1.05);
+}
+
+.cert-card img {
+    width: 100%;
+    border-radius: 8px;
+    cursor: zoom-in;
+}
+
+.image-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 2000;
+}
+
+.image-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.image-modal-img {
+    max-width: min(90vw, 900px);
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.7);
+}
+
+.image-modal-close {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    background: transparent;
+    border: none;
+    color: #e5e7eb;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+}
+
+.image-modal-close:hover {
+    color: #38bdf8;
+}
+
+.contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact input, .contact textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.contact button {
+    padding: 10px;
+    border: none;
+    background: #38bdf8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.contact button:hover {
+    background: #0284c7;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1e293b;
+}

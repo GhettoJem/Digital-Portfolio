@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Name | Digital Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav>
+        <h2>Portfolio</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Hello, I'm Jemuel Paragas</h1>
+        <p>IT Technician | Hardware and Network Support</p>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="about">
+        <div class="about-container">
+
+            <img src="Untitled design (2).png" alt="Profile Picture" class="profile-img">
+
+            <div class="about-text">
+                <h2>About Me</h2>
+                <p>
+                    Hi! I’m Jemuel Paragas, an aspiring IT Technician with hands on experience in computer assembly, 
+                    troubleshooting, OS installation, and basic networking. 
+                    I am committed to delivering reliable technical solutions and continuously improving my skills in computer systems servicing.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="skills">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-container">
+            <div class="skills-column">
+                <h3>Technical Skills</h3>
+                <h4>Hardware</h4>
+                <ul>
+                    <li>PC Assembly & Maintenance</li>
+                    <li>Hardware Diagnostics & Troubleshooting</li>
+                </ul>
+
+                <h4>Systems</h4>
+                <ul>
+                    <li>Windows Installation & Configuration</li>
+                    <li>Driver & BIOS Setup</li>
+                </ul>
+            </div>
+            <div class="skills-column">
+                <h3>&nbsp;</h3>
+                <h4>Networking</h4>
+                <ul>
+                    <li>LAN Setup</li>
+                    <li>IP Address Configuration</li>
+                    <li>Router Setup</li>
+                </ul>
+
+                <h4>Applications</h4>
+                <ul>
+                    <li>Microsoft Office (Word, Excel, PowerPoint)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <div class="certifications">
+            <div class="cert-card">
+                <img src="81250b04-af76-4f76-9091-137680950ea7.jpg" alt="Certification 1">
+                <p>Computer System Servicing NCII</p>
+                <p>December 2, 2024</p>
+            </div>
+            <div class="cert-card">
+                <img src="64516236-5513-4380-9590-57684ff0959c.jpg" alt="Certification 2">
+                <p>Mirosoft Office Specialist</p>
+                <p>November 21, 2025</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Information</h2>
+        <div class="contact-info">
+            <p><strong>📧Email:</strong> jemuelparagas57@gmail.com</p>
+            <p><strong>📞Phone:</strong> 0976-0262-426</p>
+            <p>📍Location: Pozorrubio, Pangasinan</p>
+        </div>
+        <p class="contact-note">
+            I am open to internship and entry-level IT Technician opportunities. Feel free to contact me for technical support roles or collaboration.
+        </p>
+    </section>
+
+    <!-- Image Modal for Certifications -->
+    <div id="image-modal" class="image-modal">
+        <button class="image-modal-close" aria-label="Close image">&times;</button>
+        <img src="" alt="Zoomed certificate" class="image-modal-img">
+    </div>
+
+    <script>
+        const modal = document.getElementById('image-modal');
+        const modalImg = modal.querySelector('.image-modal-img');
+        const modalClose = modal.querySelector('.image-modal-close');
+
+        document.querySelectorAll('.cert-card img').forEach((img) => {
+            img.addEventListener('click', () => {
+                modal.classList.add('open');
+                modalImg.src = img.src;
+                modalImg.alt = img.alt || 'Certificate';
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modalImg.src = '';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
